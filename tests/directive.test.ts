@@ -17,6 +17,7 @@ import {
     directiveParser,
     disableBlockDirectives,
     disableInlineDirectives,
+    getLastAttributeValue,
     registerContainerDirective,
     registerInlineDirective,
     registerLeafBlockDirective,
@@ -586,6 +587,21 @@ describe('Directive', () => {
     });
 
     describe('helpers', () => {
+        describe('getLastAttributeValue', () => {
+            it('reads single and repeated attributes without changing the values', () => {
+                const attrs = {color: ['green', 'blue', 'red'], size: 'large'};
+                expect(getLastAttributeValue(attrs, 'size')).toBe('large');
+                expect(getLastAttributeValue(attrs, 'color')).toBe('red');
+                expect(getLastAttributeValue({title: ['first', '']}, 'title')).toBe('');
+                expect(attrs.color).toEqual(['green', 'blue', 'red']);
+            });
+
+            it('returns undefined for absent attributes, including inherited names', () => {
+                expect(getLastAttributeValue(undefined, 'color')).toBeUndefined();
+                expect(getLastAttributeValue({}, 'constructor')).toBeUndefined();
+            });
+        });
+
         describe('disableBlockDirectives and disableBlockDirectives', () => {
             it('should ignore inline directives', () => {
                 const inlineHandler = vi.fn(() => false);

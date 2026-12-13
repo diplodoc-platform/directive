@@ -136,6 +136,12 @@ All of parameters groups – `[]`, `()`, `{}` – are optional, but their order 
 
 ## Helpers
 
+### Read a single attribute value
+
+Use `getLastAttributeValue(params.attrs, 'color')` to read the last `color` in a directive.
+For `{color=green color=red}` it returns `'red'` and leaves `params.attrs.color` as `['green', 'red']`.
+It returns `undefined` when the attribute is absent and preserves an empty string.
+
 ### Enable or disable some of directive types
 
 - `enableInlineDirectives(md: MarkdownIt): void` – enable parsing of inline directives;

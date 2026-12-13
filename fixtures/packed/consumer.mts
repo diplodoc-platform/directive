@@ -9,6 +9,7 @@ import {
     disableInlineDirectives,
     enableBlockDirectives,
     enableInlineDirectives,
+    getLastAttributeValue,
     registerBlockBoundary,
     registerContainerDirective,
     registerInlineDirective,
@@ -29,6 +30,7 @@ registerContainerDirective(
     'box',
     (state, params) => {
         const parsedValue: string | string[] | undefined = params.attrs?.example;
+        const lastValue: string | undefined = getLastAttributeValue(params.attrs, 'example');
         // @ts-expect-error Repeated parsed values must be narrowed before use as a scalar.
         const scalarValue: string = params.attrs?.example;
         const nativeState: Parameters<Parameters<typeof md.block.ruler.push>[1]>[0] = state;
@@ -49,6 +51,7 @@ registerContainerDirective(
         state.push('box_close', 'section', -1);
         return Array.isArray([
             parsedValue,
+            lastValue,
             scalarValue,
             line,
             source,

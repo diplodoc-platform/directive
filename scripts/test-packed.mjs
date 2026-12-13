@@ -85,6 +85,7 @@ const expectedExports = [
     'disableInlineDirectives',
     'enableBlockDirectives',
     'enableInlineDirectives',
+    'getLastAttributeValue',
     'registerBlockBoundary',
     'registerContainerDirective',
     'registerInlineDirective',
