@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/diplodoc-platform/directive/compare/v1.0.0...v1.1.0) (2026-12-16)
+
+
+### Features
+
+* add a helper to read the last value of a directive attribute ([#75](https://github.com/diplodoc-platform/directive/issues/75)) ([840c755](https://github.com/diplodoc-platform/directive/commit/840c755e7cec52ed0425fd2bd3de1b3b1b74a993))
+
 ## [1.0.0](https://github.com/diplodoc-platform/directive/compare/v0.4.0...v1.0.0) (2026-11-26)
 
 
