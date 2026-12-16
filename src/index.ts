@@ -76,6 +76,7 @@ export {
     enableInlineDirectives,
     disableBlockDirectives,
     disableInlineDirectives,
+    getLastAttributeValue,
 } from './helpers';
 export {
     registerContainerDirective,

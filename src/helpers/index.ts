@@ -1,6 +1,21 @@
 /* eslint-disable valid-jsdoc */
 
+import type {DirectiveAttrs} from '../types';
+
 import {RULE} from '../const';
+
+/** Read the last value of a named attribute without changing the parsed attributes. */
+export function getLastAttributeValue(
+    attrs: DirectiveAttrs | undefined,
+    name: string,
+): string | undefined {
+    if (!attrs || !Object.hasOwn(attrs, name)) {
+        return undefined;
+    }
+
+    const value = attrs[name];
+    return Array.isArray(value) ? value.at(-1) : value;
+}
 
 /** Enable parsing of inline directives */
 export function enableInlineDirectives(md: {

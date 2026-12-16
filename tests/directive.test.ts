@@ -17,6 +17,7 @@ import {
     directiveParser,
     disableBlockDirectives,
     disableInlineDirectives,
+    getLastAttributeValue,
     registerContainerDirective,
     registerInlineDirective,
     registerLeafBlockDirective,
@@ -586,6 +587,36 @@ describe('Directive', () => {
     });
 
     describe('helpers', () => {
+        describe('getLastAttributeValue', () => {
+            it('reads single and repeated attributes without changing the values', () => {
+                const attrs = {color: ['green', 'blue', 'red'], size: 'large'};
+                expect(getLastAttributeValue(attrs, 'size')).toBe('large');
+                expect(getLastAttributeValue(attrs, 'color')).toBe('red');
+                expect(getLastAttributeValue({title: ['first', '']}, 'title')).toBe('');
+                expect(attrs.color).toEqual(['green', 'blue', 'red']);
+            });
+
+            it('returns undefined for absent attributes, including inherited names', () => {
+                expect(getLastAttributeValue(undefined, 'color')).toBeUndefined();
+                expect(getLastAttributeValue({}, 'constructor')).toBeUndefined();
+            });
+
+            it('reads the last repeated attribute of a parsed directive', () => {
+                let params: LeafBlockDirectiveParams | undefined;
+                html('::leaf{color=green color=red}', {
+                    plugins: [
+                        (md) =>
+                            registerLeafBlockDirective(md, 'leaf', (_state, leafParams) => {
+                                params = leafParams;
+                                return true;
+                            }),
+                    ],
+                });
+                expect(getLastAttributeValue(params?.attrs, 'color')).toBe('red');
+                expect(params?.attrs).toEqual({color: ['green', 'red']});
+            });
+        });
+
         describe('disableBlockDirectives and disableBlockDirectives', () => {
             it('should ignore inline directives', () => {
                 const inlineHandler = vi.fn(() => false);
