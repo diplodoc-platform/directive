@@ -600,6 +600,21 @@ describe('Directive', () => {
                 expect(getLastAttributeValue(undefined, 'color')).toBeUndefined();
                 expect(getLastAttributeValue({}, 'constructor')).toBeUndefined();
             });
+
+            it('reads the last repeated attribute of a parsed directive', () => {
+                let params: LeafBlockDirectiveParams | undefined;
+                html('::leaf{color=green color=red}', {
+                    plugins: [
+                        (md) =>
+                            registerLeafBlockDirective(md, 'leaf', (_state, leafParams) => {
+                                params = leafParams;
+                                return true;
+                            }),
+                    ],
+                });
+                expect(getLastAttributeValue(params?.attrs, 'color')).toBe('red');
+                expect(params?.attrs).toEqual({color: ['green', 'red']});
+            });
         });
 
         describe('disableBlockDirectives and disableBlockDirectives', () => {

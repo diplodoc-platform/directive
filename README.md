@@ -136,12 +136,6 @@ All of parameters groups – `[]`, `()`, `{}` – are optional, but their order 
 
 ## Helpers
 
-### Read a single attribute value
-
-Use `getLastAttributeValue(params.attrs, 'color')` to read the last `color` in a directive.
-For `{color=green color=red}` it returns `'red'` and leaves `params.attrs.color` as `['green', 'red']`.
-It returns `undefined` when the attribute is absent and preserves an empty string.
-
 ### Enable or disable some of directive types
 
 - `enableInlineDirectives(md: MarkdownIt): void` – enable parsing of inline directives;
@@ -190,6 +184,19 @@ It returns `undefined` when the attribute is absent and preserves an empty strin
   ```
 
 Container registrations replace an existing block directive with the same name by default. Pass `{onConflict: 'error'}` as the final argument, or set `onConflict: 'error'` in the configuration object, to reject a collision before changing the existing registration.
+
+### Read attribute values
+
+- `getLastAttributeValue()` – can be used inside directive handler to read the last value of a named attribute.
+
+  ```ts
+  function getLastAttributeValue(
+    attrs: DirectiveAttrs | undefined,
+    name: string,
+  ): string | undefined;
+  ```
+
+  For `{color=green color=red}` it returns `'red'` and leaves `params.attrs.color` as `['green', 'red']`. It returns `undefined` when the attribute is absent and preserves an empty string.
 
 ### Tokenizers
 
