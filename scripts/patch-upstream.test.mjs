@@ -22,7 +22,7 @@ import {fileURLToPath} from 'node:url';
 
 const require = createRequire(import.meta.url);
 const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
-const patchedHash = '71aa399a9846c7d98031437a76e80e89bcaf34c08abead27a1a0e4b3224c6638';
+const patchedHash = 'bf2d11739546da9e0e8b962caeba8ef16234baa8febf437a3a7e988b35b01ee6';
 const sourceHash = (path) =>
     createHash('sha256').update(readFileSync(path, 'utf8').replace(/\r\n/g, '\n')).digest('hex');
 
@@ -50,8 +50,8 @@ test('patch helper resolves a hoisted upstream and rejects changed versions or s
             join(project, 'scripts/patch-upstream.mjs'),
         );
         copyFileSync(
-            join(projectRoot, 'patches/markdown-it-directive+2.0.6.patch'),
-            join(project, 'patches/markdown-it-directive+2.0.6.patch'),
+            join(projectRoot, 'patches/markdown-it-directive+2.0.7.patch'),
+            join(project, 'patches/markdown-it-directive+2.0.7.patch'),
         );
         cpSync(dirname(require.resolve('markdown-it-directive')), upstream, {recursive: true});
         symlinkSync(
@@ -92,10 +92,10 @@ test('patch helper resolves a hoisted upstream and rejects changed versions or s
 
         const manifestPath = join(upstream, 'package.json');
         const manifest = readFileSync(manifestPath, 'utf8');
-        writeFileSync(manifestPath, JSON.stringify({...JSON.parse(manifest), version: '2.0.7'}));
+        writeFileSync(manifestPath, JSON.stringify({...JSON.parse(manifest), version: '2.0.8'}));
         const versionFailure = run(helper);
         assert.notEqual(versionFailure.status, 0);
-        assert.match(versionFailure.stderr, /requires markdown-it-directive@2\.0\.6/);
+        assert.match(versionFailure.stderr, /requires markdown-it-directive@2\.0\.7/);
         writeFileSync(manifestPath, manifest);
 
         writeFileSync(entry, readFileSync(entry, 'utf8') + '\n// unexpected source change\n');
