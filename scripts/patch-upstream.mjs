@@ -16,9 +16,9 @@ export function patchUpstream() {
     const upstream = realpathSync(require.resolve('markdown-it-directive'));
     const upstreamRoot = dirname(upstream);
     const {name, version} = JSON.parse(readFileSync(join(upstreamRoot, 'package.json'), 'utf8'));
-    if (name !== 'markdown-it-directive' || version !== '2.0.6') {
+    if (name !== 'markdown-it-directive' || version !== '2.0.7') {
         throw new Error(
-            `The directive patch requires markdown-it-directive@2.0.6, got ${name}@${version}`,
+            `The directive patch requires markdown-it-directive@2.0.7, got ${name}@${version}`,
         );
     }
 
@@ -28,7 +28,7 @@ export function patchUpstream() {
         join(appRoot, 'node_modules', '.diplodoc-directive-patches-'),
     );
     try {
-        const filename = 'markdown-it-directive+2.0.6.patch';
+        const filename = 'markdown-it-directive+2.0.7.patch';
         copyFileSync(join(projectRoot, 'patches', filename), join(temporaryRoot, filename));
         execFileSync(
             process.execPath,
@@ -46,7 +46,7 @@ export function patchUpstream() {
 
     const source = readFileSync(upstream, 'utf8').replace(/\r\n/g, '\n');
     const hash = createHash('sha256').update(source).digest('hex');
-    if (hash !== '71aa399a9846c7d98031437a76e80e89bcaf34c08abead27a1a0e4b3224c6638') {
+    if (hash !== 'bf2d11739546da9e0e8b962caeba8ef16234baa8febf437a3a7e988b35b01ee6') {
         throw new Error('Unexpected markdown-it-directive source after patching');
     }
     return upstream;
