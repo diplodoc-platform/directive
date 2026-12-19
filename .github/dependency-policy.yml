@@ -63,14 +63,14 @@ entries:
     dependency: markdown-it-directive
     repositories:
       - directive
-    allowed-version: 2.0.6
+    allowed-version: 2.0.7
     ignored-versions: []
     risk: high
     category: patched-dependency
     verification-profile: ecosystem
     reason: The Directive adapter applies a source patch to this exact version.
     evidence:
-      patch: https://github.com/diplodoc-platform/directive/pull/70
+      patch: https://github.com/diplodoc-platform/directive/pull/80
     owner: diplodoc-platform/team
     introduced-at: 2026-11-26T00:00:00.000Z
     review-after: 2027-01-15T00:00:00.000Z
