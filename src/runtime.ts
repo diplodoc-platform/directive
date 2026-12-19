@@ -1,5 +1,5 @@
 /*
- * Audited JavaScript boundaries for markdown-it-directive 2.0.6 and native
+ * Audited JavaScript boundaries for markdown-it-directive 2.0.7 and native
  * markdown-it 12–15. Runtime-only tables are never public host requirements.
  */
 export function isRecord(value: unknown): value is Record<PropertyKey, unknown> {

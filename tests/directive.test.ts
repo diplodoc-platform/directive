@@ -136,6 +136,13 @@ describe('Directive', () => {
             });
         });
 
+        it('should preserve a link around an inline directive without a label', () => {
+            const result = html('[Press :dir here](/help)', {
+                plugins: [(md) => registerInlineDirective(md, 'dir', () => false)],
+            });
+            expect(result).toBe('<p><a href="/help">Press :dir here</a></p>\n');
+        });
+
         it('should parse inline directive in text without separators', () => {
             const handler = vi.fn(() => false);
             html('before:dir', {plugins: [(md) => registerInlineDirective(md, 'dir', handler)]});

@@ -117,7 +117,7 @@ export const directiveParser = () => {
     ) => {
         // Validate an existing own protocol before the upstream installer mutates this host.
         boundaryHost(md);
-        // The pinned upstream JS installer only installs its two rules and tables.
+        // The bundled upstream JS installer only installs its two rules and tables.
         // Keep its full native dev declaration out of our public host contract.
         Reflect.apply(directivePlugin, undefined, [md]);
         registry(md, 'inlineDirectives');
