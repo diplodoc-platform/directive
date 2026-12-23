@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.0](https://github.com/diplodoc-platform/directive/compare/v1.0.0...v1.1.0) (2026-12-23)
+
+
+### Features
+
+* add a helper to read the last value of a directive attribute ([#75](https://github.com/diplodoc-platform/directive/issues/75)) ([840c755](https://github.com/diplodoc-platform/directive/commit/840c755e7cec52ed0425fd2bd3de1b3b1b74a993))
+
+
+### Bug Fixes
+
+* refresh the verified markdown-it-directive patch for 2.0.7 ([279e1f1](https://github.com/diplodoc-platform/directive/commit/279e1f14a92cdf8571dd032d4b67579a56e58ea9))
+
 ## [1.0.0](https://github.com/diplodoc-platform/directive/compare/v0.4.0...v1.0.0) (2026-11-26)
 
 
